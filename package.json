@@ -1,0 +1,14 @@
+{
+  "name": "smallyunet-projects",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/generate.mjs",
+    "build:fixture": "node scripts/generate.mjs --input tests/fixtures/repos.json",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

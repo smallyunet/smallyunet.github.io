@@ -1,0 +1,92 @@
+{
+  "site": {
+    "owner": "smallyunet",
+    "title": "Projects",
+    "eyebrow": "SMALLYU / OPEN SOURCE",
+    "intro": "A living index of tools, experiments, writing, and open-source projects published across GitHub Pages.",
+    "githubUrl": "https://github.com/smallyunet",
+    "includeArchived": true
+  },
+  "categories": [
+    { "id": "applications", "title": "Applications", "order": 10 },
+    { "id": "developer-tools", "title": "Developer Tools", "order": 20 },
+    { "id": "blockchain", "title": "Blockchain", "order": 30 },
+    { "id": "writing-archives", "title": "Writing & Archives", "order": 40 },
+    { "id": "experiments", "title": "Experiments & Demos", "order": 50 },
+    { "id": "other", "title": "Other", "order": 999 }
+  ],
+  "classificationRules": [
+    {
+      "category": "writing-archives",
+      "keywords": ["blog", "archive", "book", "paper", "publication", "wiki", "substack", "weibo", "little prince", "printed", "slides", "bookmark", "daily product change logs"]
+    },
+    {
+      "category": "blockchain",
+      "keywords": ["blockchain", "bitcoin", "ethereum", "evm", "dogecoin", "doge", "solana", "wallet", "crypto", "psbt", "erc-4337", "erc4337", "tss", "cggmp", "consensus", "polymarket", "prediction market", "smart contract", "web3", "mining", "abi decoder", "funding"]
+    },
+    {
+      "category": "developer-tools",
+      "keywords": ["programming language", "developer tool", "library", "framework", "sdk", "parser", "validator", "indexer", "compiler", "vscode", "semantic analysis", "toolset", "diff", "decoder", "kit"]
+    },
+    {
+      "category": "applications",
+      "keywords": ["macos app", "web app", "application", "dashboard", "viewer", "browser", "downloader", "generator", "browsing experience"]
+    },
+    {
+      "category": "experiments",
+      "keywords": ["experiment", "demo", "visualizer", "visualization", "game", "educational", "tutorial"]
+    }
+  ],
+  "projects": {
+    "yin": {
+      "category": "developer-tools",
+      "featured": true,
+      "order": 10,
+      "title": "Yin Programming Language",
+      "description": "An experimental programming language and its developer tooling."
+    },
+    "pysonar2": {
+      "category": "developer-tools",
+      "featured": true,
+      "order": 20
+    },
+    "finder-sight": {
+      "category": "applications",
+      "featured": true,
+      "order": 30
+    },
+    "konaview": {
+      "category": "applications",
+      "featured": true,
+      "order": 40
+    },
+    "pbft-visualizer": {
+      "category": "experiments",
+      "featured": true,
+      "order": 50
+    },
+    "go-cggmp-tss": {
+      "category": "blockchain",
+      "featured": true,
+      "order": 60
+    },
+    "valuable-paper-backup": {
+      "description": "A curated backup of valuable papers and books."
+    },
+    "ground-up-blockchain": {
+      "description": "An open-source book about blockchain technology from the ground up."
+    },
+    "hexo-theme-syefe": {
+      "description": "A Hexo theme inspired by Baidu EFE."
+    },
+    "mindmap-share": {
+      "description": "A public collection of shared mind maps."
+    },
+    "slide-share": {
+      "description": "A public collection of presentation slides."
+    },
+    "sol_contract": {
+      "description": "Introductory tutorials for building Solana smart contracts."
+    }
+  }
+}

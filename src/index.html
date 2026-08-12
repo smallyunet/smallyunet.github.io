@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A living index of Smallyu's projects published across GitHub Pages.">
+    <meta name="color-scheme" content="light dark">
+    <title>{{TITLE}} · Smallyu</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#projects">Skip to projects</a>
+
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="Smallyu projects home">SMALLYU</a>
+      <a class="header-link" href="{{GITHUB_URL}}">GitHub profile</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">{{EYEBROW}}</p>
+        <h1 id="page-title">{{TITLE}}<span aria-hidden="true">.</span></h1>
+        <div class="hero__footer">
+          <p>{{INTRO}}</p>
+          <dl class="stats" aria-label="Catalog summary">
+            <div><dt>Published sites</dt><dd>{{PROJECT_COUNT}}</dd></div>
+            <div><dt>Categories</dt><dd>{{CATEGORY_COUNT}}</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="featured" aria-labelledby="featured-title">
+        <div class="section-heading">
+          <p>01 / Selected work</p>
+          <h2 id="featured-title">Featured</h2>
+        </div>
+        <div class="featured-grid">
+          {{FEATURED_PROJECTS}}
+        </div>
+      </section>
+
+      <section class="catalog" id="projects" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <p>02 / Complete index</p>
+          <h2 id="catalog-title">All projects</h2>
+        </div>
+
+        <div class="catalog-tools">
+          <div class="filters" aria-label="Filter projects by category">
+            {{FILTERS}}
+          </div>
+          <label class="search">
+            <span>Search projects</span>
+            <input id="project-search" type="search" placeholder="Type a name or keyword" autocomplete="off">
+          </label>
+        </div>
+
+        <p class="results-summary" id="results-summary" role="status" aria-live="polite">Showing {{PROJECT_COUNT}} projects</p>
+        <div class="project-grid" id="project-grid">
+          {{ALL_PROJECTS}}
+        </div>
+        <div class="empty-state" id="empty-state" hidden>
+          <h3>No matching projects</h3>
+          <p>Try another search term or choose a different category.</p>
+          <button type="button" id="clear-filters">Clear filters</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Automatically refreshed from GitHub Pages.</p>
+      <p>Last updated {{GENERATED_DATE}}</p>
+    </footer>
+  </body>
+</html>
