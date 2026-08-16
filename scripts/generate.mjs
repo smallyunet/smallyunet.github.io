@@ -130,24 +130,18 @@ function formatDate(value) {
   }).format(new Date(value));
 }
 
-function renderProject(project, categoryTitle, featured = false) {
+function renderProject(project, categoryTitle) {
   const updated = project.updatedAt ? formatDate(project.updatedAt) : "Date unavailable";
   return `
-    <article class="project-card${featured ? " project-card--featured" : ""}" data-project data-category="${escapeHtml(project.category)}" data-search="${escapeHtml(`${project.title} ${project.description} ${categoryTitle} ${project.language}`.toLowerCase())}">
-      <div class="project-card__meta">
-        <span>${escapeHtml(categoryTitle)}</span>
-        ${project.archived ? '<span class="status">Archived</span>' : `<span>${escapeHtml(project.language)}</span>`}
-      </div>
+    <article class="project-card" data-project data-category="${escapeHtml(project.category)}" data-search="${escapeHtml(`${project.title} ${project.description} ${categoryTitle} ${project.language}`.toLowerCase())}">
+      <h2><a href="${escapeHtml(project.siteUrl)}">${escapeHtml(project.title)}</a></h2>
       <div class="project-card__body">
-        <h3>${escapeHtml(project.title)}</h3>
         <p>${escapeHtml(project.description)}</p>
       </div>
-      <div class="project-card__footer">
-        <span>Updated ${escapeHtml(updated)}</span>
-        <div class="project-card__links">
-          <a href="${escapeHtml(project.repositoryUrl)}">Source</a>
-          <a class="project-link" href="${escapeHtml(project.siteUrl)}">Visit project</a>
-        </div>
+      <div class="project-card__meta">
+        <span class="project-category">${escapeHtml(categoryTitle)} · ${project.archived ? "Archived" : escapeHtml(project.language)}</span>
+        <span>${escapeHtml(updated)}</span>
+        <a href="${escapeHtml(project.repositoryUrl)}">Source</a>
       </div>
     </article>`;
 }
@@ -155,7 +149,6 @@ function renderProject(project, categoryTitle, featured = false) {
 export function renderPage(template, projects, catalog, generatedAt) {
   const categoryById = new Map(catalog.categories.map((category) => [category.id, category]));
   const activeCategoryIds = new Set(projects.map((project) => project.category));
-  const featuredProjects = projects.filter((project) => project.featured);
   const filters = [
     `<button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All <span>${projects.length}</span></button>`,
     ...catalog.categories
@@ -165,21 +158,17 @@ export function renderPage(template, projects, catalog, generatedAt) {
         return `<button class="filter" type="button" data-filter="${escapeHtml(category.id)}" aria-pressed="false">${escapeHtml(category.title)} <span>${count}</span></button>`;
       })
   ].join("\n");
-  const render = (project, featured = false) => renderProject(
+  const render = (project) => renderProject(
     project,
-    categoryById.get(project.category)?.title ?? "Other",
-    featured
+    categoryById.get(project.category)?.title ?? "Other"
   );
 
   return template
     .replaceAll("{{TITLE}}", escapeHtml(catalog.site.title))
-    .replaceAll("{{EYEBROW}}", escapeHtml(catalog.site.eyebrow))
     .replaceAll("{{INTRO}}", escapeHtml(catalog.site.intro))
     .replaceAll("{{GITHUB_URL}}", escapeHtml(catalog.site.githubUrl))
     .replaceAll("{{PROJECT_COUNT}}", String(projects.length))
-    .replaceAll("{{CATEGORY_COUNT}}", String(activeCategoryIds.size))
     .replace("{{FILTERS}}", filters)
-    .replace("{{FEATURED_PROJECTS}}", featuredProjects.map((project) => render(project, true)).join("\n"))
     .replace("{{ALL_PROJECTS}}", projects.map((project) => render(project)).join("\n"))
     .replaceAll("{{GENERATED_DATE}}", escapeHtml(formatDate(generatedAt)));
 }
