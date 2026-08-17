@@ -134,8 +134,8 @@ function renderProject(project, categoryTitle) {
   const updated = project.updatedAt ? formatDate(project.updatedAt) : "Date unavailable";
   return `
     <article class="project-card" data-project data-category="${escapeHtml(project.category)}" data-search="${escapeHtml(`${project.title} ${project.description} ${categoryTitle} ${project.language}`.toLowerCase())}">
-      <h2><a href="${escapeHtml(project.siteUrl)}">${escapeHtml(project.title)}</a></h2>
       <div class="project-card__body">
+        <h2><a href="${escapeHtml(project.siteUrl)}">${escapeHtml(project.title)}</a></h2>
         <p>${escapeHtml(project.description)}</p>
       </div>
       <div class="project-card__meta">
@@ -162,6 +162,14 @@ export function renderPage(template, projects, catalog, generatedAt) {
     project,
     categoryById.get(project.category)?.title ?? "Other"
   );
+  const groupedProjects = catalog.categories
+    .filter((category) => activeCategoryIds.has(category.id))
+    .map((category) => {
+      const categoryProjects = projects.filter((project) => project.category === category.id);
+      const heading = `<div class="category-heading" data-category-heading="${escapeHtml(category.id)}"><span>${escapeHtml(category.title)}</span><span>${categoryProjects.length}</span></div>`;
+      return `${heading}\n${categoryProjects.map((project) => render(project)).join("\n")}`;
+    })
+    .join("\n");
 
   return template
     .replaceAll("{{TITLE}}", escapeHtml(catalog.site.title))
@@ -169,7 +177,7 @@ export function renderPage(template, projects, catalog, generatedAt) {
     .replaceAll("{{GITHUB_URL}}", escapeHtml(catalog.site.githubUrl))
     .replaceAll("{{PROJECT_COUNT}}", String(projects.length))
     .replace("{{FILTERS}}", filters)
-    .replace("{{ALL_PROJECTS}}", projects.map((project) => render(project)).join("\n"))
+    .replace("{{ALL_PROJECTS}}", groupedProjects)
     .replaceAll("{{GENERATED_DATE}}", escapeHtml(formatDate(generatedAt)));
 }
 

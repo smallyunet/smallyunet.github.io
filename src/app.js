@@ -2,6 +2,7 @@ const cards = [...document.querySelectorAll("[data-project]")].filter(
   (card) => card.closest("#project-grid")
 );
 const filters = [...document.querySelectorAll("[data-filter]")];
+const categoryHeadings = [...document.querySelectorAll("[data-category-heading]")];
 const search = document.querySelector("#project-search");
 const summary = document.querySelector("#results-summary");
 const emptyState = document.querySelector("#empty-state");
@@ -18,6 +19,13 @@ function updateProjects() {
     const show = matchesCategory && matchesSearch;
     card.hidden = !show;
     if (show) visible += 1;
+  }
+
+  for (const heading of categoryHeadings) {
+    const categoryHasResults = cards.some(
+      (card) => card.dataset.category === heading.dataset.categoryHeading && !card.hidden
+    );
+    heading.hidden = activeFilter !== "all" || !categoryHasResults;
   }
 
   summary.textContent = `Showing ${visible} ${visible === 1 ? "project" : "projects"}`;

@@ -1,13 +1,18 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { classifyProject, escapeHtml, normalizeProject, sortProjects } from "../scripts/generate.mjs";
+import { classifyProject, escapeHtml, normalizeProject, renderPage, sortProjects } from "../scripts/generate.mjs";
 
 const catalog = {
-  site: { owner: "smallyunet" },
+  site: {
+    owner: "smallyunet",
+    title: "Projects",
+    intro: "Projects, tools, experiments, and writing.",
+    githubUrl: "https://github.com/smallyunet"
+  },
   categories: [
-    { id: "developer-tools", order: 10 },
-    { id: "writing-archives", order: 20 },
-    { id: "other", order: 999 }
+    { id: "developer-tools", title: "Developer Tools", order: 10 },
+    { id: "writing-archives", title: "Writing & Archives", order: 20 },
+    { id: "other", title: "Other", order: 999 }
   ],
   classificationRules: [
     { category: "writing-archives", keywords: ["blog"] },
@@ -47,4 +52,32 @@ test("sort puts featured and manually ordered projects first", () => {
 
 test("HTML escaping protects generated attributes and copy", () => {
   assert.equal(escapeHtml('<script>"x"</script>'), "&lt;script&gt;&quot;x&quot;&lt;/script&gt;");
+});
+
+test("page rendering groups projects by configured category", () => {
+  const projects = [
+    {
+      title: "Misc",
+      description: "Other project.",
+      category: "other",
+      language: "HTML",
+      repositoryUrl: "https://github.com/smallyunet/misc",
+      siteUrl: "https://example.com/misc",
+      updatedAt: "2026-01-01"
+    },
+    {
+      title: "Parser",
+      description: "Developer tool.",
+      category: "developer-tools",
+      language: "JavaScript",
+      repositoryUrl: "https://github.com/smallyunet/parser",
+      siteUrl: "https://example.com/parser",
+      updatedAt: "2026-01-02"
+    }
+  ];
+  const html = renderPage("{{FILTERS}}{{ALL_PROJECTS}}", projects, catalog, "2026-01-03");
+
+  assert.ok(html.indexOf('data-category-heading="developer-tools"') < html.indexOf('data-category-heading="other"'));
+  assert.match(html, /Developer Tools/);
+  assert.match(html, /Parser/);
 });
